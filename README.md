@@ -276,6 +276,7 @@ the library; discovery still enumerates provider metadata and does not reduce
 that provider work.
 
 `classify` drains that queue into evidence-backed local metadata observations.
+For a controller-reserved retry cohort, see the [bounded recovery contract](docs/recovery-admission.md), including fixed leases, durable attempt markers, and explicit disposition of incomplete attempts.
 With `--local-model <model>`, it also sends image bytes to a local Ollama or
 OpenAI-compatible vision server and stores typed candidate
 observations:

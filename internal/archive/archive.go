@@ -252,6 +252,9 @@ where coalesce(json_extract(metadata_json, '$.new_only'), 0) = 0`).Scan(&last); 
 
 func statusWarnings(counts []control.Count) []string {
 	warnings := []string{}
+	if statusCount(counts, "classification_queue.state.recovery_started") > 0 {
+		warnings = append(warnings, "recovery attempts incomplete; explicit operator disposition required before retry")
+	}
 	if statusCount(counts, "classification_queue.state.pending") > 0 {
 		warnings = append(warnings, "classification queue has pending assets")
 	}
